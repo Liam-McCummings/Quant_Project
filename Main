@@ -1,0 +1,68 @@
+import math
+
+# number of trades
+n = 0
+# number of successful trades
+k = 0
+# probability of successful trade
+p = 0
+# given n trades and k successes, we can define the average number of successes per trade for a poisson
+l = k/n
+
+# factorial function since python doesn't give me that for some reason
+def factorial(x):
+    if x == 0:
+        return 0
+    else:
+        return n*factorial(x-1)
+
+# for a binomial variable, this gives the probability of k successful trades given n total trades and independent success of trade of p
+binomial_probability = factorial(n)/(factorial(n-k)*factorial(k))*(1-p)^(n-k)*(p)^k
+
+#for a poisson variable, gives the probability of k successes per trade given an average number of successes per trade of k
+poisson_probability = l^k*math.e^(-l)/factorial(k)
+
+# geometric variables are variables that count how long it takes to get a success, we can define their probability
+geometric_probability = (1-p)^(k-1)*p 
+
+"""
+
+So what are we actually trying to do? We are trying to use different variables to approximate probability of successful trades. Below is a summary
+of the variable types, we can talk about how to best use them. 
+
+
+DISCRETE RANDOM VARIABLES SUMMARY
+
+Binomial: 
+Each n is a trade, with probability of success p for each trade. We use this when we want to know the probability of
+k successful trades given n total trades and p. 
+
+Poisson: 
+The actual definition of the poisson is derived from the limit of a binomial. It can be used similarly, but we do not
+need total number trades n to get the probability of success for this kind of variable, only the average number of successes per 
+trade, defined lamda (since python uses lamda for functions we will use l). 
+
+Poissons give us the probability that, over a sample, we achieve a given number k successes per trade given an average number of successes per 
+trade lamda.
+
+Geometric
+The geometric is like a counter of how long it takes to get our first success. It takes a probability p of success, and n trials. We can then
+get the probability that P(X=N), or the probability that our first success comes on the nth trial. 
+
+Negative Binomial
+This is like a blend of the geometric variable and the binominal variable. While a binomial counts bernoullis ("transistor" variables that can only be true
+or false) the negative binomial counts geometrics. Given a p, probability of success, n number of trials and r the total number of successes. With the 
+P(X) function for the negative binomial we can capture the probability that our rth success comes on the nth trial. 
+
+
+CONTINUOUS RANDOM VARIABLES SUMMARY
+
+The main difference between discrete and continuous is that discrete can only take on certain values, whereas continuous can technically be any (although this is
+actually a common misconception since the probability is defined by integral of PDF and the bounds are the same then by definition must be zero, so technically
+speaking you can only find the probability of some range of results).
+
+We should use these to model things like price since they can be any value, whereas discrete should be used for discrete trades. 
+
+Uniform RV
+Has equal probability of being any given value 
+"""
